@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K1 Walking Simulator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/controls.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="heading">
+      <div>
+        <p class="platform">BOOSTER K1 / MUJOCO</p>
+        <h1>Walking simulator</h1>
+        <p class="subtitle">Drive the K1 with Booster’s pretrained walking policy.</p>
+      </div>
+      <output id="status" class="status" data-state="connecting" aria-live="polite">Connecting</output>
+    </header>
+
+    <div class="layout">
+      <section class="panel simulation" aria-labelledby="view-title">
+        <header class="panel-heading">
+          <h2 id="view-title">Simulator</h2>
+          <div class="buttons">
+            <button id="pause" type="button" disabled>Pause</button>
+            <button id="reset" type="button" disabled>Reset</button>
+          </div>
+        </header>
+        <div class="view">
+          <p id="loading">Waiting for the MuJoCo renderer…</p>
+          <img id="frame" alt="Live third-person view of the Booster K1 in MuJoCo" hidden>
+        </div>
+        <dl class="telemetry">
+          <div><dt>Planar speed</dt><dd><span id="speed">—</span> <small>m/s</small></dd></div>
+          <div><dt>Simulated time</dt><dd><span id="time">—</span> <small>s</small></dd></div>
+          <div><dt>Position (x, y)</dt><dd><span id="position">—</span> <small>m</small></dd></div>
+        </dl>
+      </section>
+
+      <section class="panel controls" aria-labelledby="control-title">
+        <header class="panel-heading">
+          <h2 id="control-title">Velocity command</h2>
+          <button id="stop" class="stop" type="button" disabled>Stop</button>
+        </header>
+        <fieldset id="inputs" disabled>
+          <legend class="sr-only">Velocity command controls</legend>
+          <div class="command">
+            <div><label for="vx">Forward</label><output id="vx-value" for="vx">0.00 m/s</output></div>
+            <input id="vx" type="range" min="-0.3" max="1.6" step="0.01" value="0">
+            <div class="ends"><span>Reverse</span><span>Forward</span></div>
+          </div>
+          <div class="command">
+            <div><label for="vy">Lateral</label><output id="vy-value" for="vy">0.00 m/s</output></div>
+            <input id="vy" type="range" min="-0.3" max="0.3" step="0.01" value="0">
+            <div class="ends"><span>Right</span><span>Left</span></div>
+          </div>
+          <div class="command">
+            <div><label for="yaw">Yaw rate</label><output id="yaw-value" for="yaw">0.00 rad/s</output></div>
+            <input id="yaw" type="range" min="-1.8" max="1.8" step="0.01" value="0">
+            <div class="ends"><span>Turn right</span><span>Turn left</span></div>
+          </div>
+
+          <div class="joystick-section">
+            <h3>Joystick</h3>
+            <div class="stick-layout">
+              <span class="up" aria-hidden="true">↑</span>
+              <span class="left" aria-hidden="true">↶</span>
+              <button id="stick" type="button" aria-label="Velocity joystick" aria-describedby="stick-help"><span id="knob"></span></button>
+              <span class="right" aria-hidden="true">↷</span>
+              <span class="down" aria-hidden="true">↓</span>
+            </div>
+            <p id="stick-help" class="hint">Drag or hold the arrow keys while focused to drive and turn. Release to stop.</p>
+          </div>
+        </fieldset>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
