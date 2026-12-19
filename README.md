@@ -5,5 +5,6 @@ Simulation experiments with the Booster K1 humanoid in MuJoCo. Each module docum
 | Module | What you can run |
 | --- | --- |
 | [01 · K1 walking simulator](01_k1_simulation/) | Drive Booster’s pretrained walking policy from a browser with a joystick and velocity sliders. |
+| [02 · Oracle walk-to-object](02_oracle_walk_to_object/) | Give the K1 a named target and use MuJoCo segmentation and depth to guide the walk. |
 
 The independent-study report describes the algorithms and controller interfaces in pseudocode. This repository contains the runnable implementation and reproduction instructions.
