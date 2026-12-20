@@ -8,5 +8,6 @@ Simulation experiments with the Booster K1 humanoid in MuJoCo. Each module docum
 | [02 · Oracle walk-to-object](02_oracle_walk_to_object/) | Give the K1 a named target and use MuJoCo segmentation and depth to guide the walk. |
 | [03 · YOLO-World and local LLM](03_yoloworld_local_llm/) | Compare learned and baseline instruction parsers and object detectors in the same K1 walk-to-object scene. |
 | [04 · Three-room mapping and exploration](04_three_room_mapping_exploration/) | Build a floor map, remember objects, and plan routes through three rooms. |
+| [05 · SmolVLA velocity control](05_smolvla_velocity_control/) | Generate demonstrations, fine-tune SmolVLA, and use its velocity commands to drive the K1 walking policy. |
 
 The independent-study report describes the algorithms and controller interfaces in pseudocode. This repository contains the runnable implementation and reproduction instructions.

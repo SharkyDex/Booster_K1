@@ -1,0 +1,30 @@
+<mujoco model="stub_k1">
+  <!-- Stand-in for K1_22dof.xml, for headless tests only: free trunk, head yaw + pitch joints
+       (qpos[7], qpos[8], like the real model), and head_realsense_rgb_link about 0.25 m above the trunk,
+       pitched 15 deg down. The real K1 has 22 joints; nothing in the data code depends on the rest. -->
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <asset>
+    <material name="matplane" reflectance="0.0"/>
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="20 20 0.05" material="matplane" rgba="0.6 0.6 0.6 1"/>
+    <body name="trunk" pos="0 0 0.57">
+      <freejoint name="root"/>
+      <inertial pos="0 0 0" mass="8" diaginertia="0.2 0.2 0.1"/>
+      <geom type="box" size="0.08 0.12 0.18" rgba="0.3 0.3 0.35 1" contype="0" conaffinity="0"/>
+      <body name="head_yaw_link" pos="0 0 0.25">
+        <inertial pos="0 0 0" mass="0.2" diaginertia="0.001 0.001 0.001"/>
+        <joint name="head_yaw" type="hinge" axis="0 0 1" range="-1.0 1.0"/>
+        <body name="head_pitch_link">
+          <inertial pos="0 0 0" mass="0.5" diaginertia="0.002 0.002 0.002"/>
+          <joint name="head_pitch" type="hinge" axis="0 1 0" range="-0.314 0.794"/>
+          <geom type="sphere" size="0.07" pos="0 0 0.03" rgba="0.8 0.8 0.85 1" contype="0" conaffinity="0"/>
+          <body name="head_realsense_rgb_link" pos="0.06 0 0.02" xyaxes="0 -1 0  -0.2588 0 -0.9659">
+            <inertial pos="0 0 0" mass="0.01" diaginertia="0.0001 0.0001 0.0001"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
