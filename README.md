@@ -9,5 +9,6 @@ Simulation experiments with the Booster K1 humanoid in MuJoCo. Each module docum
 | [03 · YOLO-World and local LLM](03_yoloworld_local_llm/) | Compare learned and baseline instruction parsers and object detectors in the same K1 walk-to-object scene. |
 | [04 · Three-room mapping and exploration](04_three_room_mapping_exploration/) | Build a floor map, remember objects, and plan routes through three rooms. |
 | [05 · SmolVLA velocity control](05_smolvla_velocity_control/) | Generate demonstrations, fine-tune SmolVLA, and use its velocity commands to drive the K1 walking policy. |
+| [06 · SmolVLA direct walking](06_smolvla_direct_walking/) | Record leg joint targets, fine-tune SmolVLA to predict them, and evaluate forward walking and stopping in MuJoCo. |
 
 The independent-study report describes the algorithms and controller interfaces in pseudocode. This repository contains the runnable implementation and reproduction instructions.

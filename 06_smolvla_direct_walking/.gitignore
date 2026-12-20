@@ -1,0 +1,8 @@
+__pycache__/
+.runtime/
+outputs/
+datasets/
+weights/
+runs/
+logs/
+evaluation/
